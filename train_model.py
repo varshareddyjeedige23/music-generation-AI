@@ -12,7 +12,7 @@ with open("notes.pkl", "rb") as file:
 pitchnames = sorted(set(notes))
 note_to_int = dict((note, number) for number, note in enumerate(pitchnames))
 
-sequence_length = 50
+sequence_length = 100
 network_input = []
 network_output = []
 
@@ -30,9 +30,9 @@ network_output = to_categorical(network_output)
 
 # Build LSTM model
 model = Sequential()
-model.add(LSTM(256, input_shape=(network_input.shape[1], network_input.shape[2]), return_sequences=True))
+model.add(LSTM(512, return_sequences=True))
 model.add(Dropout(0.3))
-model.add(LSTM(256))
+model.add(LSTM(512))
 model.add(Dropout(0.3))
 model.add(Dense(network_output.shape[1], activation='softmax'))
 

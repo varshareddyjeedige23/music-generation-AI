@@ -9,7 +9,7 @@ with open("notes.pkl", "rb") as file:
 pitchnames = sorted(set(notes))
 note_to_int = dict((note, number) for number, note in enumerate(pitchnames))
 
-sequence_length = 50
+sequence_length = 100
 network_input = []
 network_output = []
 
